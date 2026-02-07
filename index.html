@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pfizer Board Dashboard - FY 2025</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --pfizer-blue: #007cc3;
+            --pfizer-dark-blue: #003087;
+            --white: #ffffff;
+            --light-gray: #f4f7f9;
+            --success: #28a745;
+            --danger: #dc3545;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--light-gray);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .header {
+            background-color: var(--pfizer-blue);
+            color: var(--white);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            height: 50px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .card .value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--pfizer-dark-blue);
+            margin: 10px 0;
+        }
+
+        .card .indicator {
+            font-size: 14px;
+        }
+
+        .up { color: var(--success); }
+        .down { color: var(--danger); }
+
+        .charts-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .chart-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .issues-panel {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .issues-panel h2 {
+            color: var(--pfizer-blue);
+            font-size: 18px;
+            border-bottom: 2px solid var(--pfizer-blue);
+            padding-bottom: 10px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div>
+            <h1>Executive Board Dashboard</h1>
+            <p>Fiscal Year 2025 Performance Overview</p>
+        </div>
+        <img src="https://www.pfizer.com/sites/default/files/pfizer_logo.png" alt="Pfizer Logo" class="logo">
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="card">
+            <h3>Q4 Revenue</h3>
+            <div class="value">$14,242M</div>
+            <div class="indicator down">▼ 19.5% (vs Q3)</div>
+        </div>
+        <div class="card">
+            <h3>Q4 Net Income</h3>
+            <div class="value">$1,123M</div>
+            <div class="indicator down">▼ 74.9% (vs Q3)</div>
+        </div>
+        <div class="card">
+            <h3>FY25 Adj. Diluted EPS</h3>
+            <div class="value">$3.14</div>
+            <div class="indicator up">▲ Solid FY Delivery</div>
+        </div>
+        <div class="card">
+            <h3>FY25 Total Revenue</h3>
+            <div class="value">$61,476M</div>
+            <div class="indicator up">▲ Strong Execution</div>
+        </div>
+    </div>
+
+    <div class="charts-container">
+        <div class="chart-card">
+            <h3>Quarterly Revenue Trend 2025 ($ Millions)</h3>
+            <canvas id="revenueChart"></canvas>
+        </div>
+        <div class="issues-panel">
+            <h2>Current Strategic Issues</h2>
+            <ul>
+                <li><strong>Geopolitical Instability:</strong> Potential disruptions from military actions, civil unrest, and terrorist activities impacting global operations.</li>
+                <li><strong>Trade & Tariffs:</strong> Significant risks related to potential retaliatory tariffs and changes in international trade policies.</li>
+                <li><strong>Regulatory & Legislative Changes:</strong> Navigating the impact of the <em>One Big Beautiful Bill Act</em> (July 2025) and global minimum taxation requirements.</li>
+                <li><strong>Economic Volatility:</strong> Ongoing concerns regarding government cost-cutting measures and the impact of the Inflation Reduction Act (IRA).</li>
+                <li><strong>Operational Risks:</strong> Potential for product recalls, climate-related disruptions, and data security restrictions.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Revenue Trend Chart
+        const ctxRev = document.getElementById('revenueChart').getContext('2d');
+        new Chart(ctxRev, {
+            type: 'line',
+            data: {
+                labels: ['Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025'],
+                datasets: [{
+                    label: 'Revenue ($M)',
+                    data: [14879, 14653, 17702, 14242],
+                    borderColor: '#007cc3',
+                    backgroundColor: 'rgba(0, 124, 195, 0.1)',
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 6,
+                    pointBackgroundColor: '#003087'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: false, title: { display: true, text: 'Millions ($)' } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
